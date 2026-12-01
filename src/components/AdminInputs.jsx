@@ -1447,7 +1447,10 @@ function ExpenseUpload() {
             desc.includes('888 digital') ||
             desc.includes('businessrsor') ||
             desc.includes('reclectic') ||
-            desc.includes('dick')
+            desc.includes('dick') ||
+            // Vinted: retail-arbitrage buys; the DB rolls these charges up into
+            // weekly VINTED pool loads (migrations/vinted-orders-2026-11-30.sql)
+            desc.startsWith('vinted')
           if (isInventoryVendor) return { ...e, category: 'INVENTORY' }
 
           return e

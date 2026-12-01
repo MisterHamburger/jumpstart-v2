@@ -44,6 +44,11 @@ then in every page.
     the load (`expenses.load_id`, Inputs → Add New Load → select the load); the load then uses the bill amount.
     A linked bill is inventory (GL 5010), never also an operating expense.
   - Freight a vendor builds into its price (delivered loads) is already in the vendor cost — don't add it again.
+  - Retail-arbitrage buys (Vinted, decision 2026-11-30): the checkout total — item price, buyer-protection fee
+    and the parcel shipping paid at checkout — is the vendor cost (`loads.total_cost`, GL 5000), like a delivered
+    price. `freight_cost` stays for real freight bills. The bank charges are the ledger: each "Vinted" card
+    charge (INVENTORY) is one unit (a bundle sets `expenses.units`), rolled up automatically into weekly
+    `VINTED-<date>` pool loads, split at month-end (`vinted_sync_loads()`, `migrations/vinted-orders-2026-11-30.sql`).
 - Balance sheet value of a load = vendor + freight + forklift (`loads.landed_cost`). Adjusted cost per unit =
   landed cost ÷ units.
 - Inventory is valued at landed cost: perpetual running average per pool, plus loads paid but not yet landed.
