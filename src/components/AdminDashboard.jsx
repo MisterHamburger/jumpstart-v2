@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { supabase } from '../lib/supabase'
-import { loadBooks, monthLabel, sumLines, totals, dashboardSummary } from '../lib/books'
+import { loadBooks, monthLabel, monthEnd, sumLines, totals, dashboardSummary } from '../lib/books'
 
 // One rulebook (docs/financial-rules.md). Closed months come straight from the
 // books (Financials tab); open months are the same engine's estimate — item
@@ -48,6 +48,20 @@ export default function AdminDashboard() {
     return { sel, lines, t, closedCount, estimated: sel.some(m => books.pnl[m].status !== 'closed') }
   }, [books, period])
 
+  // Items sold in the selected period (scanned sales, both channels). Fetched
+  // after the books load — the summary RPC times out when called in parallel.
+  const [items, setItems] = useState(null)
+  const selKey = view ? `${view.sel[0]}|${view.sel[view.sel.length - 1]}` : null
+  useEffect(() => {
+    if (!view) return
+    let live = true
+    setItems(null)
+    dashboardSummary(view.sel[0], monthEnd(view.sel[view.sel.length - 1]))
+      .then(raw => { if (live) setItems(['jumpstart', 'kickstart'].reduce((t, c) => t + Number(raw?.[c]?.items || 0), 0)) })
+      .catch(() => { if (live) setItems(undefined) })
+    return () => { live = false }
+  }, [selKey])
+
   const years = []
   for (let y = now.getFullYear(); y >= BUSINESS_START_YEAR; y--) years.push(y)
 
@@ -79,7 +93,9 @@ export default function AdminDashboard() {
           <StatusBadge view={view} books={books} />
 
           {/* Headline numbers */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <KPI label="Items sold" value={items == null ? (items === null ? '…' : '—') : items.toLocaleString()}
+              sub={items ? `${fmt(view.t.grossSales / items)} avg per item` : 'scanned sales'} />
             <KPI label="Gross sales" value={fmt(view.t.grossSales)} sub={`${fmt(view.t.revenueNetOfFees)} after Whatnot fees`} />
             <KPI label="Gross profit" value={fmt(view.t.grossProfitAfterFees)}
               sub={`${pct(view.t.grossProfitAfterFees, view.t.revenueNetOfFees)} of revenue after fees`} negative={view.t.grossProfitAfterFees < 0} />
