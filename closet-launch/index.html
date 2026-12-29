@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Closet Launch by Jumpstart Deals</title>
-<meta name="description" content="Send Jumpstart Deals a box of clothes from brands you love. We sell it live on Whatnot, ship every order and pay you half.">
+<meta name="description" content="Send Jumpstart Deals a box of clothes from brands you love. We sell it live on Whatnot, ship every order and pay you half or more.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jumpstart Deals">
 <meta property="og:title" content="Box up your closet. We'll sell it live. You get paid when we do.">
-<meta property="og:description" content="Send Jumpstart Deals a box of clothes from brands you love. We sell it live on Whatnot, ship every order and pay you half.">
+<meta property="og:description" content="Send Jumpstart Deals a box of clothes from brands you love. We sell it live on Whatnot, ship every order and pay you half or more.">
 <meta property="og:image" content="https://jumpstartdeals.co/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <header class="hero" id="top"><div class="in">
   <div>
     <h1><span>Box up your closet.</span> <span>We'll sell it live.</span> <span>You get paid when we do.</span></h1>
-    <p>Send us <span data-o="minPieces">15</span> or more pieces from brands our shoppers love. We cover the postage, auction everything on Whatnot and ship every order. You get half.</p>
+    <p>Send us <span data-o="minPieces">15</span> or more pieces from brands our shoppers love. No photos, no listings, no post office line. We cover the postage, auction everything on Whatnot and ship every order. <b>You get half, or <span data-o="topShare">60</span>% on any piece that sells for $<span data-o="topPrice">50</span> or more.</b></p>
     <div class="cta"><a class="btn" href="#apply">Apply with your closet</a><a class="btn plain" href="#earn">Estimate your payout</a></div>
     <ul class="proof">
       <li><b data-o="followers">61.6K</b>Whatnot followers</li>
@@ -77,14 +77,14 @@
     <li><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M98 62H198V150H98Z" fill="#dca468"/><path d="M198 62L232 44V150H198Z" fill="#b57d44"/><path d="M98 62L132 44H232L198 62Z" fill="#ebbd86"/><path d="M140 62L172 44H186L156 62V86H140Z" fill="#fff"/><rect x="112" y="98" width="56" height="36" rx="3" fill="#fff"/><path d="M120 108H158M120 117H146" stroke="#10243d" stroke-width="4"/></svg>
       <h3>Fill a box and drop it off</h3><p>We email a prepaid label. Any sturdy box works. Fold things, tape it up and hand it over.</p></li>
     <li><svg viewBox="0 0 320 150" aria-hidden="true"><rect x="62" y="26" width="196" height="150" rx="14" fill="#10243d"/><path d="M160 58C160 48 172 50 172 41C172 31 153 30 151 41" fill="none" stroke="#fff" stroke-width="4"/><path d="M160 58L118 80V96L134 92V150H186V92L202 96V80Z" fill="#dd33a7"/><rect x="74" y="38" width="46" height="22" rx="7" fill="#fff"/><text x="97" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#10243d" font-family="Satoshi,sans-serif">Live</text><rect x="206" y="112" width="42" height="26" rx="8" fill="#ffd45e"/><text x="227" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#10243d" font-family="Satoshi,sans-serif">$24</text></svg>
-      <h3>Watch it sell, then get paid</h3><p>We send you the show link so you can watch the bids. Your half goes out by Venmo or PayPal within <span data-o="payDays">2</span> business days.</p></li>
+      <h3>Watch it sell, then get paid</h3><p>We send you the show link so you can watch the bids. Your share goes out by Venmo or PayPal within <span data-o="payDays">2</span> business days.</p></li>
   </ol>
 </div></section>
 
 <section class="band navy" id="earn"><div class="in earn">
   <div>
     <h2>What could your closet make?</h2>
-    <p>Whatnot takes its fees first. We split what's left <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span>. Our side pays for your label, the prep, the host, the packing and any customer questions.</p>
+    <p>Whatnot takes its fees first. We split what's left <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span>, and you get <span data-o="topShare">60</span>% on any piece that sells for $<span data-o="topPrice">50</span> or more. Our side pays for your label, the prep, the host, the packing and any customer questions.</p>
     <div class="ctl"><label for="pcs">Pieces in your box <output id="pcsOut">40</output></label><input type="range" id="pcs" min="15" max="150" step="5" value="40"></div>
     <div class="ctl"><label for="avg">Average sale price <output id="avgOut">$15</output></label><input type="range" id="avg" min="5" max="40" value="15"></div>
   </div>
@@ -97,7 +97,7 @@
       <div><dt><span class="dot" style="background:var(--navy)"></span>Jumpstart's share</dt><dd id="us">$258</dd></div>
       <div><dt><span class="dot" style="background:var(--pink)"></span>Your share</dt><dd id="you2">$258</dd></div>
     </dl>
-    <small>This is an estimate, not a guarantee. Our auctions often start at $1 and the bidders set the price, so some pieces go low and some surprise you.</small>
+    <small>This uses the <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span> split, so any piece that sells for $<span data-o="topPrice">50</span> or more would add to it. It's an estimate, not a guarantee. Our auctions often start at $1 and the bidders set the price, so some pieces go low and some surprise you.</small>
   </div>
 </div></section>
 
@@ -147,7 +147,7 @@
         <label>Paid by <select name="payout-method" id="pm"><option>Venmo</option><option>PayPal</option></select></label>
         <label>How did you find us? <select name="heard-from" id="hf"><option>Whatnot</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Google</option><option>A friend</option><option>Somewhere else</option></select></label>
       </div>
-      <label class="agree"><input type="checkbox" name="agreed-to-terms" id="ok" value="yes" required><span>These items are mine to sell, and I agree to the <a href="terms.html" target="_blank">Closet Launch terms</a>, including the <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span> split.</span></label>
+      <label class="agree"><input type="checkbox" name="agreed-to-terms" id="ok" value="yes" required><span>These items are mine to sell, and I agree to the <a href="terms.html" target="_blank">Closet Launch terms</a>, including the <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span> split and <span data-o="topShare">60</span>% to me on pieces that sell for $<span data-o="topPrice">50</span> or more.</span></label>
       <p class="err" id="e2" role="alert"></p>
       <div class="row"><button class="btn" type="submit" id="send">Send my application</button><button class="btn plain" type="button" id="back">Back</button></div>
     </fieldset>
