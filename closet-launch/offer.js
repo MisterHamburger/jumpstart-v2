@@ -3,8 +3,6 @@
 const OFFER = {
   minPieces: 15,        // smallest box we accept; the label is free at this size
   sellerShare: 50,      // % of sales after Whatnot's fees
-  topShare: 60,         // % on any single item whose winning bid is topPrice or more
-  topPrice: 50,         // $ winning bid that earns topShare
   feeRate: 14,          // Whatnot's fees as % of sales, used by the payout estimator
   payDays: 2,           // business days from sale to payout
   replyDays: 'one business day',
