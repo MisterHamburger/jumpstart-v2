@@ -3,7 +3,6 @@
 const OFFER = {
   minPieces: 15,        // smallest box we accept; the label is free at this size
   sellerShare: 50,      // % of sales after Whatnot's fees
-  feeRate: 14,          // Whatnot's fees as % of sales, used by the payout estimator
   payDays: 2,           // business days from sale to payout
   replyDays: 'one business day',
   followers: '61.6K',   // from whatnot.com/user/jumpstartdeals, 2026-12-28

@@ -20,7 +20,7 @@
 <body>
 <nav><div class="in">
   <a class="logo" href="#top"><img src="logo.png" alt="">Jumpstart Deals</a>
-  <a href="#how">How it works</a><a href="#earn">What you'd earn</a><a href="#brands">Brands</a><a href="#faq">Questions</a>
+  <a href="#how">How it works</a><a href="#split">The split</a><a href="#brands">Brands</a><a href="#faq">Questions</a>
   <a class="btn" href="#apply">Apply</a>
 </div></nav>
 
@@ -28,7 +28,7 @@
   <div>
     <h1><span>Box up your closet.</span> <span>We'll sell it live.</span> <span>You get paid when we do.</span></h1>
     <p>Send us <span data-o="minPieces">15</span> or more pieces from brands our shoppers love. No photos, no listings, no post office line. We cover the postage, sell it live on Whatnot and do all the work. <b>We split the earnings <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span>.</b></p>
-    <div class="cta"><a class="btn" href="#apply">Apply with your closet</a><a class="btn plain" href="#earn">Estimate your payout</a></div>
+    <div class="cta"><a class="btn" href="#apply">Apply with your closet</a><a class="btn plain" href="#how">See how it works</a></div>
     <ul class="proof">
       <li><b data-o="followers">61.6K</b>Whatnot followers</li>
       <li><b><span data-o="sold">210K</span>+</b>items sold</li>
@@ -76,7 +76,7 @@
       <h3>Tell us what you have</h3><p>Pick your brands and a rough count. It takes about two minutes, and we reply within <span data-o="replyDays">one business day</span>.</p></li>
     <li><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M98 62H198V150H98Z" fill="#dca468"/><path d="M198 62L232 44V150H198Z" fill="#b57d44"/><path d="M98 62L132 44H232L198 62Z" fill="#ebbd86"/><path d="M140 62L172 44H186L156 62V86H140Z" fill="#fff"/><rect x="112" y="98" width="56" height="36" rx="3" fill="#fff"/><path d="M120 108H158M120 117H146" stroke="#10243d" stroke-width="4"/></svg>
       <h3>Fill a box and drop it off</h3><p>We email a prepaid label. Any sturdy box works. Fold things, tape it up and hand it over.</p></li>
-    <li><svg viewBox="0 0 320 150" aria-hidden="true"><rect x="62" y="26" width="196" height="150" rx="14" fill="#10243d"/><path d="M160 58C160 48 172 50 172 41C172 31 153 30 151 41" fill="none" stroke="#fff" stroke-width="4"/><path d="M160 58L118 80V96L134 92V150H186V92L202 96V80Z" fill="#dd33a7"/><rect x="74" y="38" width="46" height="22" rx="7" fill="#fff"/><text x="97" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#10243d" font-family="Satoshi,sans-serif">Live</text><rect x="206" y="112" width="42" height="26" rx="8" fill="#ffd45e"/><text x="227" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#10243d" font-family="Satoshi,sans-serif">$24</text></svg>
+    <li><svg viewBox="0 0 320 150" aria-hidden="true"><rect x="62" y="26" width="196" height="150" rx="14" fill="#10243d"/><path d="M160 58C160 48 172 50 172 41C172 31 153 30 151 41" fill="none" stroke="#fff" stroke-width="4"/><path d="M160 58L118 80V96L134 92V150H186V92L202 96V80Z" fill="#dd33a7"/><rect x="74" y="38" width="46" height="22" rx="7" fill="#fff"/><text x="97" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#10243d" font-family="Satoshi,sans-serif">Live</text><rect x="206" y="112" width="42" height="26" rx="8" fill="#ffd45e"/><text x="227" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#10243d" font-family="Satoshi,sans-serif">Sold</text></svg>
       <h3>Watch it sell, then get paid</h3><p>We send you the show link so you can watch the bids. Your share goes out by Venmo or PayPal within <span data-o="payDays">2</span> business days.</p></li>
   </ol>
 </div></section>
@@ -95,23 +95,16 @@
   </div>
 </div></section>
 
-<section class="band navy" id="earn"><div class="in earn">
+<section class="band navy" id="split"><div class="in earn">
   <div>
-    <h2>What could your closet make?</h2>
-    <p>Whatnot takes its fees first. We split what's left <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span>. Our side pays for your label, the prep, the host, the packing and any customer questions.</p>
-    <div class="ctl"><label for="pcs">Pieces in your box <output id="pcsOut">40</output></label><input type="range" id="pcs" min="15" max="150" step="5" value="40"></div>
-    <div class="ctl"><label for="avg">Average sale price <output id="avgOut">$15</output></label><input type="range" id="avg" min="5" max="40" value="15"></div>
+    <h2>A simple <span data-o="sellerShare">50</span>/<span data-o="ourShare">50</span> split</h2>
+    <p>Whatnot takes its fees from each sale, and we split the rest with you. There's nothing to pay up front.</p>
+    <p>Our shows are live auctions, so the bidders set the prices. We send you the show link so you can watch every piece sell.</p>
   </div>
   <div class="pay">
-    <div>You'd get about</div><div class="big" id="you" aria-live="polite">$258</div>
-    <div class="split" aria-hidden="true"><i id="b1" style="background:var(--pink);width:43%"></i><i id="b2" style="background:var(--navy);width:43%"></i><i id="b3" style="background:var(--line);width:14%"></i></div>
-    <dl>
-      <div><dt>Total sales</dt><dd id="gross">$600</dd></div>
-      <div><dt><span class="dot" style="background:var(--line)"></span>Whatnot's fees, about <span data-o="feeRate">14</span>%</dt><dd id="fee">$84</dd></div>
-      <div><dt><span class="dot" style="background:var(--navy)"></span>Jumpstart's share</dt><dd id="us">$258</dd></div>
-      <div><dt><span class="dot" style="background:var(--pink)"></span>Your share</dt><dd id="you2">$258</dd></div>
-    </dl>
-    <small>This is an estimate, not a guarantee. Our auctions often start at $1 and the bidders set the price, so some pieces go low and some surprise you.</small>
+    <div class="split"><div id="b1"><b><span data-o="sellerShare">50</span>%</b>You</div><div id="b2"><b><span data-o="ourShare">50</span>%</b>Jumpstart</div></div>
+    <p><b>Your half is yours to keep.</b> We send it by Venmo or PayPal.</p>
+    <p><b>Our half covers the work.</b> That's your shipping label, the prep, the host, the packing and any customer questions.</p>
   </div>
 </div></section>
 
@@ -199,18 +192,7 @@ const key = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const li = (id, list) => list.forEach(b => $(id).append(Object.assign(document.createElement('li'), {textContent: b})));
 li('topList', TOP); li('yesList', YES);
 
-// Payout estimator
-const money = n => '$' + Math.round(n).toLocaleString('en-US');
-$('pcs').min = OFFER.minPieces;
-const calc = () => {
-  const n = +$('pcs').value, avg = +$('avg').value, gross = n * avg, fee = gross * OFFER.feeRate / 100;
-  const you = (gross - fee) * OFFER.sellerShare / 100, us = gross - fee - you;
-  $('pcsOut').textContent = n; $('avgOut').textContent = '$' + avg;
-  $('gross').textContent = money(gross); $('fee').textContent = money(fee); $('us').textContent = money(us);
-  $('you').textContent = $('you2').textContent = money(you);
-  $('b1').style.width = you / gross * 100 + '%'; $('b2').style.width = us / gross * 100 + '%'; $('b3').style.width = OFFER.feeRate + '%';
-};
-$('pcs').oninput = $('avg').oninput = calc; calc();
+$('b1').style.flexGrow = OFFER.sellerShare; $('b2').style.flexGrow = OFFER.ourShare;
 
 // Brand checker
 $('brandq').oninput = () => {
