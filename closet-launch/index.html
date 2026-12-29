@@ -117,7 +117,7 @@
   </div>
   <div>
   <form name="closet-launch" method="POST" data-netlify="true" netlify-honeypot="website" id="form" novalidate>
-    <input type="hidden" name="form-name" value="closet-launch"><input type="hidden" name="brands" id="fBrands"><input type="hidden" name="came-from" id="fFrom">
+    <input type="hidden" name="form-name" value="closet-launch"><input type="hidden" name="brands" id="fBrands"><input type="hidden" name="piece-count" id="fCount"><input type="hidden" name="came-from" id="fFrom">
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
     <fieldset id="s1">
       <legend>What's in the box?</legend><p class="hint">Step 1 of 2. Rough answers are fine.</p>
@@ -208,7 +208,7 @@ const chip = (box, text, type, name, value) => {
 };
 [...TOP, 'Lilly Pulitzer', 'Patagonia', 'Tory Burch', 'Vineyard Vines', 'Vuori'].forEach(b => chip('chips', b, 'checkbox'));
 const m = OFFER.minPieces;
-[['Under ' + m, 'few'], [m + ' to 29'], ['30 to 49'], ['50 to 99'], ['100 or more']].forEach(([t]) => chip('counts', t, 'radio', 'piece-count'));
+[['Under ' + m, 'few'], [m + ' to 29'], ['30 to 49'], ['50 to 99'], ['100 or more']].forEach(([t]) => chip('counts', t, 'radio', 'count-choice'));
 $('counts').onchange = () => { $('few').hidden = !$('counts').querySelector('input').checked; };
 
 const params = new URLSearchParams(location.search);
@@ -219,6 +219,7 @@ show(1);
 const step1 = () => {
   const picked = [...$('chips').querySelectorAll(':checked')].map(i => i.value);
   $('fBrands').value = picked.join(', ');
+  $('fCount').value = $('counts').querySelector(':checked')?.value || '';
   $('e1').textContent = !picked.length && !$('other').value.trim() ? 'Pick at least one brand, or type one in.' : !$('counts').querySelector(':checked') ? 'Choose a rough piece count.' : '';
   return !$('e1').textContent;
 };
@@ -234,7 +235,7 @@ $('form').onsubmit = async e => {
   if (bad) { $(bad[0]).focus(); return; }
   $('send').disabled = true; $('send').textContent = 'Sending';
   try {
-    const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData($('form'))).toString()});
+    const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams([...new FormData($('form'))].filter(([k]) => k !== 'count-choice')).toString()});
     if (!r.ok) throw new Error(r.status);
     $('doneH').textContent = `Got it, ${$('fn').value.trim()}.`;
     $('form').hidden = true; $('done').hidden = false; $('done').scrollIntoView({block: 'center'}); $('done').focus({preventScroll: true});
