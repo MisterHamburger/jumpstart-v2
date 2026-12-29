@@ -1,0 +1,4 @@
+# Deploy as its own Netlify site (separate from the scanner app):
+#   base directory = closet-launch
+[build]
+  publish = "."
