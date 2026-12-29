@@ -236,6 +236,16 @@ const m = OFFER.minPieces;
 $('counts').onchange = () => { $('few').hidden = !$('counts').querySelector('input').checked; };
 
 const params = new URLSearchParams(location.search);
+// Count the visit once per browser tab session (closet-launch-server/functions/visit.mjs)
+try {
+  let from = '';
+  if (document.referrer) from = new URL(document.referrer).hostname.replace(/^www\./, '');
+  const source = params.get('ref') || params.get('utm_source') || (params.get('gclid') && 'google-ads') || (params.get('fbclid') && 'facebook-instagram') || from || 'direct';
+  if (!sessionStorage.counted && from !== location.hostname && location.hostname !== 'localhost') {
+    sessionStorage.counted = 1;
+    fetch('/api/visit', { method: 'POST', body: source, keepalive: true }).catch(() => {});
+  }
+} catch {}
 $('fFrom').value = ['utm_source','utm_medium','utm_campaign','utm_content','gclid','fbclid','ref'].filter(k => params.get(k)).map(k => k + '=' + params.get(k)).join(' ') || document.referrer || 'direct';
 
 const show = n => { $('s1').hidden = n !== 1; $('s2').hidden = n !== 2; };

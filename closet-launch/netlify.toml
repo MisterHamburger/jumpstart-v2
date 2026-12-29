@@ -1,7 +1,6 @@
 # Live at https://jumpstart-closet-launch.netlify.app (its own Netlify project).
-# Deploy from a copy OUTSIDE this repo. Deploying from inside it also uploads the scanner app's functions:
-#   rm -rf /tmp/closet-launch && cp -R closet-launch /tmp/closet-launch && cd /tmp/closet-launch \
-#     && npx netlify deploy --prod --no-build --dir=. --site 290c4430-3b76-42c7-a647-07609c7972d0
+# Deploy with closet-launch-server/deploy.sh. It works from a copy OUTSIDE this repo, because deploying
+# from inside it also uploads the scanner app's functions. Visit numbers: node closet-launch-server/stats.mjs
 # Form fields must exist in the static HTML, or Netlify drops them from submissions.
 [build]
   publish = "."
