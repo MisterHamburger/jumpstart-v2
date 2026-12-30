@@ -138,7 +138,8 @@
     <fieldset id="s1">
       <legend>What's in the box?</legend><p class="hint">Step 1 of 2. Rough answers are fine.</p>
       <p class="q" id="qb">Which brands do you have?</p><div class="chips" id="chips" role="group" aria-labelledby="qb"></div>
-      <div class="two" style="grid-template-columns:1fr"><label>Any others? <input name="other-brands" id="other" placeholder="Separate with commas"></label></div>
+      <button class="btn plain more" type="button" id="more" aria-expanded="false" aria-controls="chips">See all brands</button>
+      <div class="two" style="grid-template-columns:1fr"><label>Any brands we didn't list? <input name="other-brands" id="other" placeholder="Separate with commas"></label></div>
       <p class="q" id="qc">About how many pieces?</p><div class="chips" id="counts" role="radiogroup" aria-labelledby="qc"></div>
       <p class="hint" id="few" style="margin-top:12px" hidden>Our boxes start at <span data-o="minPieces">15</span> pieces. You can still apply. Many people fill the gap with a friend's closet.</p>
       <p class="err" id="e1" role="alert"></p>
@@ -210,9 +211,21 @@ $('brandq').oninput = () => {
 // Application
 const chip = (box, text, type, name, value) => {
   const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
-  i.type = type; if (name) i.name = name; i.value = value || text; s.textContent = text; l.append(i, s); $(box).append(l);
+  i.type = type; if (name) i.name = name; i.value = value || text; s.textContent = text; l.append(i, s); $(box).append(l); return l;
 };
-['Madewell', 'J.Crew', 'Free People', 'Vuori', 'Anthropologie', 'Buck Mason', 'North Face', 'Patagonia', 'Lululemon', 'Alo', 'Carhartt', 'Skims', 'Everlane', 'Quince'].forEach(b => chip('chips', b, 'checkbox'));
+const FIRST = ['Madewell', 'J.Crew', 'Free People', 'Vuori', 'Anthropologie', 'Buck Mason', 'The North Face', 'Patagonia', 'Lululemon', 'Alo', 'Carhartt', 'Skims', 'Everlane', 'Quince'];
+FIRST.forEach(b => chip('chips', b.replace('The North', 'North'), 'checkbox', '', b));
+// The rest of the approved list, tucked behind "See all brands". Picked ones stay in view when it's closed.
+const rest = [...TOP, ...YES].filter(b => !FIRST.includes(b)).map(b => chip('chips', b, 'checkbox'));
+const expand = open => {
+  rest.forEach(l => l.hidden = !open && !l.querySelector('input').checked);
+  $('more').setAttribute('aria-expanded', open); $('more').textContent = open ? 'Show fewer brands' : 'See all brands';
+};
+expand(false);
+$('more').onclick = () => {
+  const open = $('more').getAttribute('aria-expanded') !== 'true';
+  expand(open); if (!open) $('qb').scrollIntoView({block: 'center'});
+};
 const m = OFFER.minPieces;
 [['Under ' + m, 'few'], [m + ' to 29'], ['30 to 49'], ['50 to 99'], ['100 or more']].forEach(([t]) => chip('counts', t, 'radio', 'count-choice'));
 $('counts').onchange = () => { $('few').hidden = !$('counts').querySelector('input').checked; };
