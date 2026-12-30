@@ -212,7 +212,7 @@ const chip = (box, text, type, name, value) => {
   const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
   i.type = type; if (name) i.name = name; i.value = value || text; s.textContent = text; l.append(i, s); $(box).append(l);
 };
-[...TOP, 'Lilly Pulitzer', 'Patagonia', 'Tory Burch', 'Vineyard Vines', 'Vuori'].forEach(b => chip('chips', b, 'checkbox'));
+['Madewell', 'J.Crew', 'Free People', 'Vuori', 'Anthropologie', 'Buck Mason', 'North Face', 'Patagonia', 'Lululemon', 'Alo', 'Carhartt', 'Skims', 'Everlane'].forEach(b => chip('chips', b, 'checkbox'));
 const m = OFFER.minPieces;
 [['Under ' + m, 'few'], [m + ' to 29'], ['30 to 49'], ['50 to 99'], ['100 or more']].forEach(([t]) => chip('counts', t, 'radio', 'count-choice'));
 $('counts').onchange = () => { $('few').hidden = !$('counts').querySelector('input').checked; };
