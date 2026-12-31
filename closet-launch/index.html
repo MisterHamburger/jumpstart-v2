@@ -185,13 +185,15 @@
 <script>
 {
 const $ = id => document.getElementById(id);
-const TOP = ['J.Crew','Madewell','Free People','Anthropologie','Lululemon','Quince'];
-const YES = ['AGOLDE','Alice + Olivia','AllSaints','Alo','Arc’teryx','Ariat','Athleta','Aviator Nation','Barbour','Barefoot Dreams','Boden','Buck Mason','Carhartt','Coach','Comfrt','Cotopaxi','Cozy Earth','Daily Drills','Diesel','Dôen','Dooney & Bourke','Eileen Fisher','Everlane','Faherty','Farm Rio','Figs','Fjällräven','Frank & Eileen','Good American','Gymshark','Harley-Davidson','Hoka (shoes)','Howler Bros','Johnny Was','Jordan','Kate Spade','Lilly Pulitzer','Marine Layer','Mother','The North Face','Outerknown','Pact','Parke','Patagonia','Peter Millar','POL','Poncho Outdoors','Rag & Bone','Ralph Lauren','Reformation','Risen','Robert Graham','Sézane','Skims','St. John','Stanley Cups','Supreme','Theory','Todd Snyder','Tommy Bahama','Tory Burch','Tuckernuck','Vera Bradley','Vera Wang','Veronica Beard','Vince','Vineyard Vines','Vuori','White Fox','Young LA'];
+// Shown under "What our shoppers ask for most" and as the form's first brand buttons.
+const TOP = ['Madewell','J.Crew','Free People','Vuori','Anthropologie','Buck Mason','The North Face','Patagonia','Lululemon','Alo','Carhartt','Skims','Everlane','Quince'];
+const short = b => b.replace('The North', 'North');
+const YES = ['AGOLDE','Alice + Olivia','AllSaints','Arc’teryx','Ariat','Athleta','Aviator Nation','Barbour','Barefoot Dreams','Boden','Coach','Comfrt','Cotopaxi','Cozy Earth','Daily Drills','Diesel','Dôen','Dooney & Bourke','Eileen Fisher','Faherty','Farm Rio','Figs','Fjällräven','Frank & Eileen','Good American','Gymshark','Harley-Davidson','Hoka (shoes)','Howler Bros','Johnny Was','Jordan','Kate Spade','Lilly Pulitzer','Marine Layer','Mother','Outerknown','Pact','Parke','Peter Millar','POL','Poncho Outdoors','Rag & Bone','Ralph Lauren','Reformation','Risen','Robert Graham','Sézane','St. John','Stanley Cups','Supreme','Theory','Todd Snyder','Tommy Bahama','Tory Burch','Tuckernuck','Vera Bradley','Vera Wang','Veronica Beard','Vince','Vineyard Vines','White Fox','Young LA'];
 const ASK = ['J.Crew Factory','Coach Outlet','Banana Republic','Gap','Abercrombie & Fitch','Levi\'s','Loft','Ann Taylor','Nike','Zara','Aritzia','Spanx'];
 const NO = ['Shein','Temu','Old Navy','Forever 21','H&M','Fashion Nova','Target','Walmart','Amazon Essentials','Urban Outfitters','Burberry','Chanel','Dior','Dolce & Gabbana','Givenchy','Gucci','Hermès','Louis Vuitton','Prada','Saint Laurent','Versace'];
 const key = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
 const li = (id, list) => list.forEach(b => $(id).append(Object.assign(document.createElement('li'), {textContent: b})));
-li('topList', TOP); li('yesList', YES);
+li('topList', TOP.map(short)); li('yesList', YES);
 
 $('b1').style.flexGrow = OFFER.sellerShare; $('b2').style.flexGrow = OFFER.ourShare;
 
@@ -213,10 +215,9 @@ const chip = (box, text, type, name, value) => {
   const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
   i.type = type; if (name) i.name = name; i.value = value || text; s.textContent = text; l.append(i, s); $(box).append(l); return l;
 };
-const FIRST = ['Madewell', 'J.Crew', 'Free People', 'Vuori', 'Anthropologie', 'Buck Mason', 'The North Face', 'Patagonia', 'Lululemon', 'Alo', 'Carhartt', 'Skims', 'Everlane', 'Quince'];
-FIRST.forEach(b => chip('chips', b.replace('The North', 'North'), 'checkbox', '', b));
+TOP.forEach(b => chip('chips', short(b), 'checkbox', '', b));
 // The rest of the approved list, tucked behind "See all brands". Picked ones stay in view when it's closed.
-const rest = [...TOP, ...YES].filter(b => !FIRST.includes(b)).map(b => chip('chips', b, 'checkbox'));
+const rest = YES.map(b => chip('chips', b, 'checkbox'));
 const expand = open => {
   rest.forEach(l => l.hidden = !open && !l.querySelector('input').checked);
   $('more').setAttribute('aria-expanded', open); $('more').textContent = open ? 'Show fewer brands' : 'See all brands';
