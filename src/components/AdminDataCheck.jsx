@@ -38,6 +38,8 @@ export default function AdminDataCheck() {
 
     const build = (r) => ({
       items: Number(r.items) || 0,
+      // The profitability view has a row per write-off unit too; the dashboard's item count doesn't.
+      rows: (Number(r.items) || 0) + (Number(r.writeoff_units) || 0),
       revenue: Number(r.revenue) || 0,
       fees: Number(r.fees) || 0,
       netRevenue: Number(r.net_revenue) || 0,
@@ -174,9 +176,9 @@ export default function AdminDataCheck() {
       if (jsC.error || ksC.error) {
         check('Item Counts', false, `Query error: ${jsC.error?.message || ksC.error?.message}`)
       } else {
-        const jsOk = jsC.count === data.jumpstart.items, ksOk = ksC.count === data.kickstart.items
+        const jsOk = jsC.count === data.jumpstart.rows, ksOk = ksC.count === data.kickstart.rows
         check('Item Counts', jsOk && ksOk,
-          `JS: prof=${jsC.count} dash=${data.jumpstart.items}${jsOk ? '' : ' MISMATCH'} | KS: prof=${ksC.count} dash=${data.kickstart.items}${ksOk ? '' : ' MISMATCH'}`)
+          `JS: prof=${jsC.count} dash=${data.jumpstart.rows}${jsOk ? '' : ' MISMATCH'} | KS: prof=${ksC.count} dash=${data.kickstart.rows}${ksOk ? '' : ' MISMATCH'}`)
       }
 
       // ═══════════════════════════════════════════
@@ -431,7 +433,7 @@ export default function AdminDataCheck() {
         const { count: profJsCount } = await supabase.from('profitability')
           .select('scan_id', { count: 'exact', head: true })
           .eq('channel', 'Jumpstart').gte('show_date', BUSINESS_START)
-        const dashItems = data.jumpstart.items
+        const dashItems = data.jumpstart.rows
         const ok = profJsCount === dashItems
         check('Analytics Sold = Dashboard Items (JS)', ok,
           `Profitability view: ${profJsCount} | Dashboard RPC: ${dashItems}${ok ? '' : ' — MISMATCH'}`)
@@ -555,7 +557,7 @@ export default function AdminDataCheck() {
           .eq('is_bundle', true)
           .gte('show_date', BUSINESS_START)
         const combined = (nonBundleCount || 0) + (bundleCount || 0)
-        const dashItems = data.jumpstart.items
+        const dashItems = data.jumpstart.rows
         const ok = combined === dashItems
         check('Cross-Page: Analytics + Bundles = Dashboard Items (JS)', ok,
           `Non-bundle: ${nonBundleCount} + Bundle: ${bundleCount} = ${combined} | Dashboard: ${dashItems}${ok ? '' : ' — MISMATCH'}`)

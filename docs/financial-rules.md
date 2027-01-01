@@ -53,7 +53,9 @@ then in every page.
   landed cost ÷ units.
 - Inventory is valued at landed cost: perpetual running average per pool, plus loads paid but not yet landed.
   The pool average is tracked as vendor + freight parts, so cost of goods sold splits exactly into lines 5000
-  and 5010. Damaged/written-off units and shrinkage are cost of goods sold.
+  and 5010. Damaged/written-off units and shrinkage are cost of goods sold, but they are
+  not items sold: they never count in item counts or per-item averages (a $0 `rdm_bundle_sales` row is a
+  write-off, unless its buyer name starts "Whatnot show", which marks extra pieces of lots sold in a show).
 - Manifested leftovers and Kickstart intake were written off at the June 2026 close (manifest leftovers
   $18,583, Kickstart intake $27,070). Units still in that data are not inventory: in-stock = pools only, on the
   Inventory tab, the Financials tab and every month-end snapshot. New stock comes in as pool loads.
